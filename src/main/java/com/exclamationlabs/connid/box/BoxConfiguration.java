@@ -29,6 +29,7 @@ public class BoxConfiguration extends AbstractConfiguration {
     private int maxRetryAttempts = 5;
     private int connectionTimeoutInMilliseconds = 10000;
     private int readTimeoutInMilliseconds = 10000;
+    private String baseURL;
 
     @ConfigurationProperty(
             order = 1,
@@ -210,6 +211,22 @@ public class BoxConfiguration extends AbstractConfiguration {
 
     public void setReadTimeoutInMilliseconds(int readTimeoutInMilliseconds) {
         this.readTimeoutInMilliseconds = readTimeoutInMilliseconds;
+    }
+
+    @ConfigurationProperty(
+            order = 14,
+            displayMessageKey = "Base URL",
+            helpMessageKey = "Base URL (Default: https://api.box.com/2.0/). " +
+                    "If set to a different URL (e.g. a mock server), the connector does not authenticate with JWT and sends " +
+                    "the client secret as the access token. This is for testing only.",
+            required = false,
+            confidential = false)
+    public String getBaseURL() {
+        return baseURL;
+    }
+
+    public void setBaseURL(String baseURL) {
+        this.baseURL = baseURL;
     }
 
     @Override
